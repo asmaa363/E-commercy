@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Navbar from "./_components/Navbar/Navbar";
+import Footer from './_components/Footer/Footer';
+import "./globals.css";
+import PageBottom from "./_components/PageBottom/PageBottom";
+import TopPage from "./_components/PageBottom/TopPage/TopPage";
+
+
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,7 +31,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body suppressHydrationWarning className="min-h-full flex flex-col">
+        <TopPage/>
+        <Navbar/>
+        {children}
+        <PageBottom/>
+        <Footer/>
+      </body>
     </html>
   );
 }
